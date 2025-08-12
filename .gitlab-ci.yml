@@ -1,0 +1,27 @@
+stages:
+  - build
+  - deploy
+
+variables:
+  TAG: v${CI_PIPELINE_ID}
+  
+
+Build_Dev:
+  stage: build
+  only:
+    - develop
+  script:
+    - docker build -t $CI_REGISTRY_IMAGE/develop:$TAG -f Dockerfile .
+    - docker push $CI_REGISTRY_IMAGE/develop:$TAG
+    - docker rmi -f $CI_REGISTRY_IMAGE/develop:$TAG
+  tags:
+    - dev
+
+Deploy_Dev:
+  stage: deploy
+  only:
+    - develop
+  script:
+    - kubectl set image deployment/shop shop=$CI_REGISTRY_IMAGE/develop:$TAG -n lumivitae
+  tags:
+    - k8s-dev

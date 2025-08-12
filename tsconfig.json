@@ -1,0 +1,43 @@
+{
+  "compilerOptions": {
+    "target": "es5",
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "strict": true,
+    "forceConsistentCasingInFileNames": true,
+    "noFallthroughCasesInSwitch": true,
+    "module": "esnext",
+    "moduleResolution": "node",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "baseUrl": ".",
+    "paths": {
+      // "@apps/*": ["src/apps/*"],
+      // "@libs/*": ["src/libs/*"],
+      "@/*": ["src/*"],
+      "@core/*": ["src/core/*"],
+      "@features/*": ["src/features/*"],
+      "@shared/*": ["src/shared/*"],
+      "@assets/*": ["src/assets/*"],
+      "@components/*": ["src/shared/ui/*"],
+      "@hooks/*": ["src/core/hooks/*"],
+      "@styles/*": ["src/core/styles/*"],
+      "@utils/*": ["src/core/utils/*"] 
+    }
+  },
+  "include": [
+    "src/core",
+    "src/features",
+    "src/shared",
+    "src/assets"
+  ]
+}
